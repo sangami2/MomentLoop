@@ -1,0 +1,4 @@
+"use client";
+import { useState } from "react";
+import { save, shareUrl, track } from "@/lib/demo";
+export function MomentActions({ slug }: { slug: string }) { const [message,setMessage]=useState(""); const share=async()=>{const url=shareUrl(slug);try{if(navigator.share)await navigator.share({title:"A MomentLoop moment",url});else await navigator.clipboard.writeText(url);track("moment_shared",{slug});track("share_link_copied",{slug});setMessage("Share link copied — it keeps the moment context.")}catch{setMessage("Sharing cancelled.")}};return <><div className="actions"><button className="button secondary" onClick={()=>{save(slug);track("meaningful_action_completed",{action:"save",slug});setMessage("Saved to your MomentLoop collection.")}}>Save moment</button><button className="button secondary" onClick={share}>Share moment</button></div><div aria-live="polite">{message&&<p className="notice">{message}</p>}</div></> }

@@ -1,0 +1,1 @@
+import Link from"next/link";export default function NotFound(){return <main className="page"><p className="eyebrow">404</p><h2>That moment moved on.</h2><p>Try the discovery feed instead.</p><Link className="button" href="/discover">Discover moments →</Link></main>}
