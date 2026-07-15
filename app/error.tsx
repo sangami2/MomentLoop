@@ -1,0 +1,1 @@
+"use client";export default function Error({reset}:{reset:()=>void}){return <main className="page"><p className="eyebrow">SOMETHING MISSED A BEAT</p><h2>We couldn’t load that moment.</h2><button className="button" onClick={reset}>Try again</button></main>}
